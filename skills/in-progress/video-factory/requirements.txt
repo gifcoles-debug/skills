@@ -1,0 +1,7 @@
+faster-whisper>=1.1
+numpy
+pyyaml
+opencc
+opencv-python-headless<5
+# Apple Silicon Mac only (much faster speech recognition):
+# mlx-whisper

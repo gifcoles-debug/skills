@@ -1,0 +1,120 @@
+# ╔══════════════════════════════════════════════╗
+# ║          AI 影視剪輯工廠　設定檔              ║
+# ╚══════════════════════════════════════════════╝
+# 改完存檔就生效（下一支影片開始套用）。
+# 看不懂沒關係：直接跟 Claude 說「把濾鏡改成暖色」「短片剪 5 支」，它會幫你改這個檔。
+
+language: zh                # 影片說的語言：zh 中文 / en 英文 / ja 日文 / auto 自動偵測
+traditional_chinese: true   # 中文字幕自動轉台灣繁體（含用語：软件→軟體、视频→影片）
+
+# ── 語音辨識（產生字幕用） ───────────────────────
+transcribe:
+  engine: auto              # auto 依電腦自動選 / faster-whisper / mlx-whisper（Apple 晶片 Mac 最快）
+  model: auto               # auto 依電腦硬體選 / large-v3（最準）/ large-v3-turbo（快又準）/ medium / small（最快）
+  device: auto              # auto / cpu / cuda
+  compute_type: auto        # auto / int8 / float16
+  initial_prompt: "以下是繁體中文的影片逐字稿，包含標點符號。"
+  use_existing_srt: true    # 毛片旁邊有同檔名 .srt 就直接用，不重新辨識
+
+# ── AI 剪輯師（挑精華、下標題、分章節、抓 NG） ─────
+ai:
+  enabled: true             # false = 只用內建規則（不用 AI，也能剪，只是比較死板）
+  command: [claude, -p]     # 呼叫 AI 的指令。用 Codex 可改成 [codex, exec, "-"]
+  timeout_seconds: 900
+
+# ── 畫面輸出 ─────────────────────────────────────
+video:
+  resolution: 1080          # 輸出畫質（短邊像素）：720 / 1080 / 1440 / 2160。4K 素材想讓短片更清楚可設 1440
+  fps: auto                 # auto（跟素材）/ 24 / 25 / 30 / 60
+  encoder: auto             # auto（Mac 用硬體加速、NVIDIA 顯卡用 NVENC、其他用 x264）
+  quality: high             # standard 檔案小 / high / max 最高畫質
+  orientation: auto         # 多段素材直橫混合時用哪個方向：auto 看多數 / landscape 橫式 / portrait 直式
+  mismatch_fill: blur       # 方向或比例不同的素材怎麼補邊：blur 模糊背景 / black 黑邊
+
+# ── 濾鏡 / 調色 ──────────────────────────────────
+look:
+  filter: natural           # none 原色 / natural 自然微調 / warm 暖色 / cool 冷調 / fresh 清新明亮
+                            # vivid 鮮豔 / cinematic 電影青橙 / vintage 復古底片 / bw 黑白 / lut 用自己的 LUT
+  lut_file: ""              # filter: lut 時，放在 04_素材庫/LUT 的 .cube 檔名，例如 "Kodak.cube"
+  intensity: 1.0            # 濾鏡強度 0.0~1.0（0.5 = 一半效果）
+  denoise: false            # 暗處手機拍攝雜訊多時開 true
+  sharpen: light            # off / light 輕微銳利 / strong
+
+# ── 長片（YouTube 橫式完整版） ─────────────────────
+long:
+  enabled: true
+  pace: normal              # 剪停頓的節奏：tight 緊湊 / normal 標準 / relaxed 放鬆 / off 不剪停頓
+  remove_fillers: true      # 刪掉「嗯、呃、啊」這類語助詞
+  chapters: true            # 自動分章節（產生 YouTube 章節時間碼）
+  min_chapter_seconds: 60   # 每個章節最短幾秒
+  transition: fade          # 章節之間的轉場（見下方轉場清單），none = 直接切
+  transition_duration: 0.6  # 轉場秒數
+  subtitles: burn           # burn 字幕燒進影片（另附 .srt）/ file 只給 .srt 檔 / off 不要字幕
+  title_card: true          # 開頭 3 秒顯示大標題
+
+# ── 短片（Reels / Shorts / TikTok 直式） ───────────
+shorts:
+  enabled: true
+  count: 3                  # 每支長片剪幾支短片
+  min_seconds: 20
+  max_seconds: 60
+  pace: tight               # 短片節奏通常要更緊湊
+  reframe: smart            # 橫式素材變直式：smart 自動追蹤人臉 / center 置中裁切 / blur 完整畫面＋模糊背景
+  caption_style: karaoke    # karaoke 唸到哪個字變色 / pop 跳字動畫 / simple 一般字幕
+  caption_color: "#FFE600"  # 變色的顏色（黃色）
+  hook_title: true          # 畫面上方顯示吸睛大標
+  title_color: "#FFFFFF"
+  title_box_color: "#E5262B"  # 大標底色（紅）
+
+# ── 精華（Highlight 精華剪輯） ────────────────────
+highlights:
+  enabled: true
+  target_seconds: 60        # 精華影片總長
+  clip_min_seconds: 3
+  clip_max_seconds: 10
+  transitions: [fade, slideleft, circleopen, dissolve, wipeup, smoothright, zoomin, radial]  # 輪流使用
+  transition_duration: 0.5
+  audio: mix                # original 只用原音 / music 只放音樂 / mix 原音＋背景音樂
+  aspect: same              # same 跟原片一樣 / "9:16" 直式
+
+# ── 字幕外觀 ─────────────────────────────────────
+subtitles:
+  font: auto                # auto：Mac 蘋方、Windows 微軟正黑體。自己的字型放 04_素材庫/字型，再把名字填這裡
+  size: 1.0                 # 字幕大小倍率（1.2 = 大 20%）
+  max_chars_landscape: 18   # 橫式每行最多幾個中文字
+  max_chars_portrait: 8     # 直式短片每段最多幾個字（越少越有節奏）
+  strip_punctuation: true   # 去掉字幕的逗號句號（台灣 YouTube 常見做法，用空白代替）
+
+# ── 聲音 ────────────────────────────────────────
+audio:
+  loudness: -14             # 目標音量（LUFS）。YouTube / IG / TikTok 都建議 -14
+  music: auto               # auto 從 04_素材庫/音樂 挑一首 / off 不要背景音樂 / 或填檔名
+  music_volume: 0.12        # 背景音樂音量（0.1~0.2 比較不會蓋過人聲）
+  ducking: true             # 有人說話時音樂自動變小聲
+  long_music: false         # 長片也要加背景音樂嗎？（口播類建議 false）
+  shorts_music: true
+
+# ── 品牌 ────────────────────────────────────────
+branding:
+  logo: auto                # 04_素材庫/logo.png 存在就加浮水印；off 關閉
+  logo_position: top-right  # top-right / top-left / bottom-right / bottom-left
+  logo_width: 0.12          # 浮水印寬度佔畫面比例
+  intro: auto               # 04_素材庫/片頭片尾/片頭.mp4 存在就自動接在長片最前面；off 關閉
+  outro: auto               # 04_素材庫/片頭片尾/片尾.mp4
+
+# ── 自動監看資料夾 ──────────────────────────────
+watch:
+  interval_seconds: 10      # 多久檢查一次 01_毛片
+  stable_seconds: 60        # 檔案多久沒變動才開始剪（手機上傳/雲端同步要等傳完）
+  after_done: move          # move 處理完把毛片搬到 05_已完成毛片 / keep 留在原地
+  work_dir: "~/.video-factory/work"   # 暫存工作檔的位置（不要放在雲端同步資料夾）
+  keep_work_files: false    # 保留中間檔（除錯用）
+
+tools:
+  ffmpeg: ffmpeg            # 找不到 ffmpeg 或要用特定版本時，填完整路徑
+  ffprobe: ffprobe
+
+# 轉場清單（中文名稱）：
+#   fade 淡入淡出　fadeblack 黑場　fadewhite 白場　dissolve 溶解　wipeleft/wiperight/wipeup/wipedown 擦除
+#   slideleft/slideright/slideup/slidedown 推移　smoothleft/smoothright 平滑推移　circleopen/circleclose 圓形展開
+#   radial 時鐘掃描　zoomin 放大　pixelize 馬賽克　hblur 模糊　squeezeh/squeezev 擠壓　diagtl 對角
