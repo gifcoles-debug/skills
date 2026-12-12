@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上架素材包樣稿</title>
+<meta name="claude:search" content="房仲用的單物件上架素材包樣稿，手機一頁看完：一張上架首圖、一份完整刊登文案、三則限動圖文，全部用虛構示範物件呈現。可以左右滑限動、複製文案，也能切換標示要換成真實物件資料的欄位。深藍頁首、白底、橘色重點，照片位置用插畫示意。類似作品樣本、校稿頁或提案樣張。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1215);--ink:light-dark(#15181c,#eef0f3);--mute:light-dark(#5a616a,#a4abb4);--soft:light-dark(#f3f4f6,#181c21);--line:light-dark(#e2e4e8,#2a2f36);--hi:light-dark(#ffe9df,#3b2418);--deep:#13202c;--acc:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,.reel:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.top{background:var(--deep);color:#fff}
+.hero{display:grid;gap:22px;padding-block:28px 40px}
+.brand{margin:0 0 8px;font-size:14px;color:#c3cdd6;font-weight:500}
+h1{font-size:clamp(30px,7.4vw,48px);line-height:1.1;margin:0 0 14px;font-weight:900}
+.price{margin:0 0 16px;font-size:18px}
+.price strong{font-size:30px;font-weight:900;color:#ff8a5c;margin-inline:.15em}
+.demo{margin:0 0 14px;background:#fff;color:var(--deep);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:500}
+.demo b{color:#d63e08}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+nav.scroll{display:flex;gap:8px;margin-top:14px;padding-bottom:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}
+.lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin:0 0 10px;font-size:14px;color:var(--mute)}
+.lab b{font-size:17px;color:var(--ink)}
+.top .lab{color:#c3cdd6}.top .lab b{color:#fff}
+
+.cover{container-type:inline-size;aspect-ratio:4/5;display:grid;grid-template-rows:minmax(0,1fr) auto;margin:0;border-radius:16px;overflow:hidden;background:var(--deep);color:#fff;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.ph{position:relative;overflow:hidden}
+.ph svg,.story>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stamp{position:absolute;z-index:2;top:3.5cqw;left:3.5cqw;background:var(--acc);color:#fff;font-weight:700;font-size:max(13px,3.6cqw);padding:.2em .6em;border-radius:6px}
+.tag{position:absolute;z-index:2;left:3.5cqw;bottom:3.5cqw;max-width:calc(100% - 7cqw);background:rgba(19,32,44,.85);color:#fff;font-size:max(13px,3.3cqw);padding:.3em .7em;border-radius:6px;border:1px dashed rgba(255,255,255,.65)}
+.band{padding:4.5cqw 5.5cqw 4.5cqw}
+.kick{margin:0;color:#ffb08c;font-weight:700;font-size:max(13px,4.4cqw)}
+.ttl{margin:.05em 0 .15em;font-size:8.2cqw;line-height:1.12;font-weight:900}
+.cp{margin:0;font-size:13cqw;line-height:1;font-weight:900;color:#ff8a5c}
+.cp small{font-size:5.4cqw;margin-left:.15em;color:#fff}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:1.6cqw;margin:3.2cqw 0;padding:0}
+.chips li{background:rgba(255,255,255,.13);border-radius:999px;padding:.2em .75em;font-size:max(13px,3.9cqw)}
+.who{margin:0;padding-top:2.6cqw;border-top:1px solid rgba(255,255,255,.2);font-size:max(13px,3.5cqw);color:#c9d3dc}
+
+.sec{padding-block:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
+.sh{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:0 0 8px;font-weight:900}
+.sub{margin:0 0 20px;color:var(--mute);max-width:62ch}
+.two{display:grid;gap:24px;align-items:start}
+
+.post{max-width:560px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.phd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700}
+.phd p{margin:0;font-size:14px;line-height:1.35}
+.phd span{color:var(--mute);font-size:13px}
+.phd .chip{margin-left:auto;flex:none;background:var(--acc);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
+.txt{padding:16px 18px;white-space:pre-line;font-size:16px;line-height:1.75}
+.txt .t1{display:block;font-size:19px;font-weight:900;line-height:1.4}
+.pft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 18px 16px}
+.pft span{font-size:13px;color:var(--mute)}
+
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.reel>figure{margin:0;scroll-snap-align:start}
+.story{container-type:inline-size;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--deep);color:#fff}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,28,.4) 0%,rgba(12,20,28,.05) 26%,rgba(12,20,28,.8) 58%,rgba(12,20,28,.94) 100%)}
+.bars{position:absolute;z-index:2;top:3cqw;left:4cqw;right:4cqw;display:flex;gap:1.5cqw}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+.bars i.on{background:#fff}
+.story .stamp{top:7cqw;left:4cqw}
+.story .tag{left:4cqw;bottom:4cqw}
+.sb{position:absolute;z-index:2;left:6cqw;right:6cqw;bottom:17cqw}
+.q{margin:0 0 4cqw;font-size:10.5cqw;line-height:1.15;font-weight:900}
+.sb ul{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqw}
+.sb li{background:rgba(255,255,255,.12);border-radius:3cqw;padding:2.6cqw 3.6cqw;font-size:max(13px,4.4cqw);line-height:1.4;color:#d8dfe5}
+.sb li b{display:block;color:#fff;font-size:5.6cqw}
+.sb .n{display:flex;gap:3cqw;align-items:flex-start;color:#fff;font-size:5.2cqw;font-weight:700}
+.sb .n em{flex:none;font-style:normal;width:max(24px,7.4cqw);height:max(24px,7.4cqw);border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:max(13px,4.4cqw)}
+.card{background:#fff;color:var(--deep);border-radius:4cqw;padding:5cqw}
+.card p{margin:0}
+.card .nm{font-size:7cqw;font-weight:900;line-height:1.2}
+.card .ph2{font-size:6.6cqw;font-weight:700;margin-top:1.5cqw}
+.card .ln{font-size:max(13px,4.6cqw);color:#3d4954}
+.pill{display:block;margin-top:4cqw;text-align:center;background:var(--acc);color:#fff;font-weight:900;font-size:5.6cqw;padding:2.8cqw;border-radius:999px}
+.when{margin:3cqw 0 0;font-size:max(13px,4.4cqw);color:#d8dfe5}
+figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;gap:8px;margin-top:12px}
+
+.big{font-size:clamp(48px,13vw,80px);line-height:1;font-weight:900;color:var(--acc);margin:0 0 6px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box ul{margin:0;padding-left:1.2em}
+.box li+li{margin-top:4px}
+.vs{margin-top:14px}
+.vs .box{background:transparent;border:1px solid var(--line)}
+.vs .me{border:2px solid var(--acc)}
+.vs p{margin:0}
+.note{margin:16px 0 0;font-size:15px;color:var(--mute);max-width:70ch}
+
+.ask{background:var(--acc);color:var(--deep);padding-block:clamp(36px,6vw,64px)}
+.ask h2{margin:0 0 12px;font-size:clamp(22px,5vw,28px)}
+.ask .qq{margin:0;font-size:clamp(28px,7.5vw,44px);line-height:1.2;font-weight:900}
+.ask .qq+.qq{margin-top:6px}
+.ask p.how{margin:16px 0 0;font-size:16px;font-weight:500;max-width:60ch}
+footer{padding-block:20px;font-size:13px;color:var(--mute)}
+
+body.mk .f{outline:1.5px dashed var(--acc);outline-offset:1px;border-radius:3px;background:var(--hi)}
+body.mk .top .f,body.mk .story .f{background:rgba(255,90,31,.32)}
+body.mk .card .f{background:#ffe3d6}
+
+@media(min-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:center;gap:48px;padding-block:48px 56px}
+ .two{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+ .reel{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+ .ctl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="mk">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93cbea"/><stop offset="1" stop-color="#e4f3fb"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1eadf"/><stop offset="1" stop-color="#d8ccba"/></linearGradient>
+<linearGradient id="wall2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4ebef"/><stop offset="1" stop-color="#c7d3da"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb8b5e"/><stop offset="1" stop-color="#8c6240"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6dd"/><stop offset=".7" stop-color="#d9ecf5"/><stop offset="1" stop-color="#f6e7cf"/></linearGradient>
+</defs>
+<symbol id="room" viewBox="0 0 400 500">
+<rect width="400" height="500" fill="url(#wall)"/>
+<rect x="70" y="58" width="260" height="232" rx="4" fill="#fbfaf6"/>
+<rect x="82" y="70" width="236" height="208" fill="url(#sky)"/>
+<rect x="92" y="160" width="40" height="118" fill="#c6d6e1"/><rect x="138" y="186" width="34" height="92" fill="#d3e0e8"/>
+<rect x="246" y="142" width="54" height="136" fill="#bccede"/>
+<ellipse cx="128" cy="242" rx="62" ry="40" fill="#7caa66"/><ellipse cx="208" cy="232" rx="56" ry="46" fill="#679a55"/><ellipse cx="290" cy="246" rx="52" ry="36" fill="#86b771"/>
+<rect x="82" y="262" width="236" height="16" fill="#9cc58a"/>
+<rect x="196" y="70" width="8" height="208" fill="#fbfaf6"/>
+<path d="M46 50h42v262q-21 7-42 0z" fill="#f7f2e9"/><path d="M312 50h42v262q-21 7-42 0z" fill="#f7f2e9"/>
+<path d="M60 52v256M74 52v258M326 52v256M340 52v258" stroke="#e5ddcf" stroke-width="3"/>
+<rect x="38" y="44" width="324" height="8" rx="4" fill="#8a7a66"/>
+<rect y="360" width="400" height="140" fill="url(#floor)"/>
+<path d="M0 398H400M0 444H400" stroke="#6f4b2e" stroke-width="2" opacity=".3"/>
+<path d="M82 278H318L392 500H8Z" fill="url(#beam)"/>
+<ellipse cx="200" cy="442" rx="156" ry="36" fill="#e8dfcf"/>
+<ellipse cx="200" cy="398" rx="158" ry="12" fill="#000" opacity=".2"/>
+<rect x="62" y="296" width="276" height="64" rx="18" fill="#5b7282"/>
+<rect x="84" y="344" width="232" height="44" rx="12" fill="#6b8394"/>
+<rect x="84" y="344" width="232" height="7" rx="3.5" fill="#8ba2b1"/>
+<rect x="46" y="326" width="44" height="66" rx="14" fill="#4d6373"/><rect x="310" y="326" width="44" height="66" rx="14" fill="#4d6373"/>
+<rect x="102" y="308" width="70" height="44" rx="12" fill="#e7bf5f"/><rect x="230" y="308" width="70" height="44" rx="12" fill="#f2efe8"/>
+<rect x="70" y="388" width="8" height="12" fill="#3a2c20"/><rect x="322" y="388" width="8" height="12" fill="#3a2c20"/>
+<path d="M14 396h40l-6 42H20z" fill="#cbb9a1"/>
+<ellipse cx="26" cy="370" rx="10" ry="28" fill="#5f8f4c" transform="rotate(-18 26 370)"/><ellipse cx="42" cy="364" rx="10" ry="32" fill="#4f7f3e" transform="rotate(14 42 364)"/><ellipse cx="34" cy="378" rx="9" ry="22" fill="#6fa05b"/>
+<rect x="370" y="244" width="4" height="152" fill="#3a3a3a"/><ellipse cx="372" cy="398" rx="18" ry="4" fill="#3a3a3a"/>
+<path d="M352 222h40l-8 28h-24z" fill="#f4e3c2"/>
+</symbol>
+<symbol id="bed" viewBox="0 0 360 640">
+<rect width="360" height="640" fill="url(#wall2)"/>
+<rect x="196" y="96" width="140" height="214" rx="4" fill="#fbfaf6"/>
+<rect x="206" y="106" width="120" height="194" fill="url(#sky)"/>
+<ellipse cx="250" cy="270" rx="44" ry="36" fill="#7caa66"/><ellipse cx="306" cy="262" rx="36" ry="40" fill="#679a55"/>
+<rect x="263" y="106" width="6" height="194" fill="#fbfaf6"/>
+<path d="M184 88h22v234q-11 5-22 0z" fill="#f7f2e9"/><path d="M326 88h22v234q-11 5-22 0z" fill="#f7f2e9"/>
+<rect y="470" width="360" height="170" fill="url(#floor)"/>
+<path d="M206 300H326L380 640H120Z" fill="url(#beam)"/>
+<ellipse cx="160" cy="538" rx="160" ry="14" fill="#000" opacity=".2"/>
+<rect x="18" y="318" width="250" height="124" rx="14" fill="#8a694e"/>
+<rect x="30" y="330" width="226" height="100" rx="10" fill="#9b7a5d"/>
+<rect x="6" y="420" width="290" height="64" rx="10" fill="#f6f3ee"/>
+<rect x="40" y="396" width="96" height="40" rx="14" fill="#fff"/><rect x="150" y="396" width="96" height="40" rx="14" fill="#f1ede6"/>
+<rect x="6" y="446" width="290" height="86" rx="12" fill="#9fb7c7"/>
+<rect x="6" y="446" width="290" height="8" rx="4" fill="#b9ccd8"/>
+<rect x="290" y="440" width="62" height="74" rx="6" fill="#b58c66"/><rect x="296" y="470" width="50" height="4" fill="#8c6a4b"/>
+<rect x="318" y="400" width="6" height="40" fill="#5b5b5b"/><path d="M302 378h38l-6 24h-26z" fill="#f4e3c2"/>
+</symbol>
+<symbol id="view" viewBox="0 0 360 640">
+<rect width="360" height="640" fill="url(#dusk)"/>
+<circle cx="276" cy="150" r="34" fill="#fff6dc" opacity=".9"/>
+<rect x="10" y="250" width="54" height="230" fill="#b9cad7"/><rect x="70" y="290" width="44" height="190" fill="#c8d6e0"/>
+<rect x="232" y="232" width="60" height="248" fill="#b3c5d3"/><rect x="298" y="276" width="56" height="204" fill="#c4d3de"/>
+<path d="M18 266h38M18 290h38M18 314h38M240 250h44M240 276h44M240 302h44M240 328h44" stroke="#e9f0f5" stroke-width="6" opacity=".7"/>
+<ellipse cx="40" cy="470" rx="70" ry="46" fill="#6f9f5b"/><ellipse cx="140" cy="458" rx="76" ry="56" fill="#5f914c"/><ellipse cx="250" cy="468" rx="74" ry="48" fill="#76a862"/><ellipse cx="340" cy="474" rx="60" ry="40" fill="#5f914c"/>
+<rect y="490" width="360" height="150" fill="#9cc48a"/>
+<path d="M0 560Q180 520 360 566V640H0Z" fill="#8bb878"/>
+<rect y="520" width="360" height="12" fill="#2c3a44"/>
+<path d="M20 532v108M64 532v108M108 532v108M152 532v108M196 532v108M240 532v108M284 532v108M328 532v108" stroke="#2c3a44" stroke-width="6"/>
+</symbol>
+</svg>
+
+<header class="top">
+<div class="wrap hero">
+<div>
+<p class="brand">風青雲影視文化｜單物件上架素材包</p>
+<h1>你給照片和資料，我們交 5 件明天就能發的素材</h1>
+<p class="price">一間<strong>NT$1,500</strong>含一次修改</p>
+<p class="demo"><b>虛構示範</b>｜本頁的物件、價格、坪數、照片和聯絡方式都是假的，只用來看版型。虛線框起來的字，換成你的物件資料就能用。</p>
+<div class="tools"><button id="mk" type="button" aria-pressed="true">隱藏標示，看乾淨版</button></div>
+<nav class="scroll" aria-label="樣稿段落">
+<a href="#cover">首圖</a><a href="#copy">刊登文案</a><a href="#stories">限動 3 則</a><a href="#price">價格與內容</a><a href="#fields">要換的欄位</a>
+</nav>
+</div>
+<div>
+<p class="lab"><b>交付 1｜上架首圖</b><span>直式 4:5，FB、IG 貼文都能用</span></p>
+<figure class="cover" id="cover">
+<div class="ph">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg>
+<span class="stamp">虛構示範</span>
+<span class="tag">照片位置・換成你的客廳主照</span>
+</div>
+<div class="band">
+<p class="kick"><span class="f">公園第一排</span>・<span class="f">邊間採光</span></p>
+<h2 class="ttl"><span class="f">景觀三房＋平面車位</span></h2>
+<p class="cp"><span class="f">1,288</span><small>萬</small></p>
+<ul class="chips"><li><span class="f">權狀 38.6 坪</span></li><li><span class="f">3房2廳2衛</span></li><li><span class="f">12F／15F</span></li><li><span class="f">屋齡 9 年</span></li></ul>
+<p class="who"><span class="f">○○房屋 ○○加盟店</span>｜經紀人員 <span class="f">○○○</span></p>
+</div>
+</figure>
+</div>
+</div>
+</header>
+
+<main>
+<section class="sec" id="copy">
+<div class="wrap two">
+<div>
+<p class="lab"><b>交付 2｜完整刊登文案</b><span>貼到 591、FB、LINE 群組都行</span></p>
+<article class="post">
+<div class="phd"><div class="av">○</div><p><b class="f">○○房屋 ○○加盟店</b><br><span>經紀人員 <span class="f">○○○</span></span></p><span class="chip">虛構示範</span></div>
+<div class="txt" id="txt"><span class="t1"><span class="f">公園第一排｜邊間景觀三房＋平面車位</span></span>
+總價 <span class="f">1,288 萬</span>
+權狀 <span class="f">38.6 坪（含車位 8.2 坪）</span>｜主建物 <span class="f">22.1 坪</span>
+<span class="f">3 房 2 廳 2 衛</span>｜<span class="f">12 樓／15 樓</span>｜屋齡 <span class="f">9 年</span>
+<span class="f">平面車位</span>｜管理費每月 <span class="f">2,300 元</span>
+
+這間最大的優點是採光。<span class="f">邊間</span>格局，客廳和三間房都有對外窗，白天不用開燈。客廳<span class="f">正對公園</span>，視野不會被擋。
+
+・平面車位，下班回家不用排機械
+・主臥有獨立衛浴，三房都放得下雙人床
+・走路 <span class="f">6 分鐘到國小</span>，<span class="f">8 分鐘到傳統市場</span>
+
+適合小孩準備上學的小家庭，也適合需要一間書房、在家工作的人。
+
+想看屋直接私訊我，或打電話給我，<span class="f">平日晚上、週末</span>都能約。
+<span class="f">○○房屋 ○○加盟店</span>｜經紀人員 <span class="f">○○○</span>
+電話 <span class="f">09XX-XXX-XXX</span>｜LINE ID <span class="f">○○○○</span></div>
+<div class="pft"><button id="cp" type="button">複製這份文案</button><span>約 280 字，手機一屏半看完</span></div>
+</article>
+</div>
+<div>
+<h2 class="sh">先講最值得看的點，再給數字</h2>
+<p class="sub">標題放賣點，第二段就交代總價、坪數拆分、格局、樓層、屋齡、車位、管理費，買方不用私訊問基本資料。中段只講兩三個看屋理由，最後說清楚怎麼約、找誰。</p>
+<p class="sub">坪數、車位和總價都照你確認過的資料寫。交件前你再核對一次，有錯就用那一次修改改掉。</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="stories">
+<div class="wrap">
+<p class="lab"><b>交付 3–5｜限動圖文 3 則</b><span>直式 9:16，依序發</span></p>
+<h2 class="sh">三則限動，各回答買方一個問題</h2>
+<p class="sub">第一則讓對的人停下來，第二則給他約看的理由，第三則告訴他現在怎麼找你。</p>
+<div class="reel" id="reel" tabindex="0" aria-label="限動三則，左右滑動">
+<figure>
+<article class="story">
+<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bed"/></svg>
+<div class="shade"></div>
+<div class="bars"><i class="on"></i><i></i><i></i></div>
+<span class="stamp">虛構示範</span>
+<div class="sb">
+<p class="q">這間適合誰？</p>
+<ul>
+<li><b>小孩要上學的小家庭</b>走路 <span class="f">6 分鐘到國小</span></li>
+<li><b>開車通勤的人</b><span class="f">平面車位</span>，不用排機械</li>
+<li><b>在家工作的人</b>第三房當書房剛好</li>
+</ul>
+</div>
+<span class="tag">照片位置・換成主臥或小孩房</span>
+</article>
+<figcaption><b>限動 1／3</b>　回答「這間適合誰」</figcaption>
+</figure>
+<figure>
+<article class="story">
+<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#view"/></svg>
+<div class="shade"></div>
+<div class="bars"><i class="on"></i><i class="on"></i><i></i></div>
+<span class="stamp">虛構示範</span>
+<div class="sb">
+<p class="q">值得來看的 3 個點</p>
+<ul>
+<li class="n"><em>1</em><span><span class="f">邊間三面採光</span>，白天不用開燈</span></li>
+<li class="n"><em>2</em><span>客廳<span class="f">正對公園</span>，視野不被擋</span></li>
+<li class="n"><em>3</em><span>主臥有獨立衛浴，三房都放得下雙人床</span></li>
+</ul>
+</div>
+<span class="tag">照片位置・換成景觀或陽台照</span>
+</article>
+<figcaption><b>限動 2／3</b>　回答「有什麼值得約看」</figcaption>
+</figure>
+<figure>
+<article class="story">
+<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#room"/></svg>
+<div class="shade"></div>
+<div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<span class="stamp">虛構示範</span>
+<div class="sb">
+<p class="q">想看屋？直接找我</p>
+<div class="card">
+<p class="nm">經紀人員 <span class="f">○○○</span></p>
+<p class="ph2"><span class="f">09XX-XXX-XXX</span></p>
+<p class="ln">LINE ID <span class="f">○○○○</span>｜<span class="f">○○房屋 ○○加盟店</span></p>
+<span class="pill">私訊我約看屋</span>
+</div>
+<p class="when"><span class="f">平日晚上、週末</span>都能約</p>
+</div>
+<span class="tag">照片位置・換成客廳或外觀</span>
+</article>
+<figcaption><b>限動 3／3</b>　回答「想看屋怎麼聯絡」</figcaption>
+</figure>
+</div>
+<div class="ctl"><button id="pv" type="button">上一則</button><button id="nx" type="button">下一則</button></div>
+</div>
+</section>
+
+<section class="sec" id="price">
+<div class="wrap">
+<p class="big">NT$1,500</p>
+<h2 class="sh">一間的價格，交 5 件素材，含一次修改</h2>
+<p class="sub">首圖 1 張＋刊登文案 1 份＋限動圖文 3 則。</p>
+<div class="grid">
+<div class="box"><h3>你給我們</h3><ul><li>你有權使用的物件照片</li><li>確認過的物件資料：總價、坪數拆分、格局、樓層、屋齡、車位、管理費</li><li>你的店名、名字、電話或 LINE</li></ul></div>
+<div class="box"><h3>我們交給你</h3><ul><li>上架首圖 1 張</li><li>刊登文案 1 份</li><li>限動圖文 3 則</li><li>含 1 次修改</li></ul></div>
+<div class="box"><h3>另外報價</h3><ul><li>到現場實拍</li><li>空拍</li><li>影片剪輯</li></ul></div>
+</div>
+<div class="grid vs">
+<div class="box"><h3>房屋導覽攝影</h3><p>我們到現場拍，剪成看得懂空間動線的導覽影片。依需求另外報價。</p></div>
+<div class="box me"><h3>上架素材包</h3><p>不用約拍。用你手上的照片和資料，做成明天就能發的圖文。一間 NT$1,500。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="fields">
+<div class="wrap">
+<h2 class="sh">換掉這些欄位，就是你的案子</h2>
+<p class="sub">頁面上虛線框起來的字都要換。版型、段落順序、三則限動的問題都不用動。</p>
+<div class="grid">
+<div class="box"><h3>照片（3 張就夠）</h3><ul><li>首圖：客廳主照</li><li>限動 1：主臥或小孩房</li><li>限動 2：景觀或陽台</li><li>限動 3：沿用首圖的客廳，或換外觀</li></ul></div>
+<div class="box"><h3>物件資料</h3><ul><li>賣點標題（例：公園第一排）</li><li>總價</li><li>權狀、主建物、車位坪數</li><li>格局、樓層、屋齡</li><li>車位種類、管理費</li><li>到學校、市場的步行時間</li></ul></div>
+<div class="box"><h3>你的資訊</h3><ul><li>經紀業名稱或店名</li><li>經紀人員姓名</li><li>電話、LINE ID</li><li>可以約看的時段</li></ul></div>
+</div>
+<p class="note">「適合誰」和「值得約看的點」我們會依你給的資料寫，你看過、點頭才定稿。照片請用你有權使用的；示範頁的房間是插畫示意，不是實景。</p>
+</div>
+</section>
+
+<section class="ask">
+<div class="wrap">
+<h2>看完回我兩句就好</h2>
+<p class="qq">哪一張你明天就會發？</p>
+<p class="qq">哪一張你還得自己改？</p>
+<p class="how">直接回覆傳樣稿給你的那則訊息就可以。手上剛好有要上架的物件，也可以一起說是哪一間。</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">樣稿 P01-S1・2026-12-12・虛構示範，非真實物件・風青雲影視文化</div></footer>
+
+<script>
+{
+const b=document.body,mk=document.getElementById('mk');
+mk.addEventListener('click',()=>{const on=b.classList.toggle('mk');mk.textContent=on?'隱藏標示，看乾淨版':'標出要換的欄位';mk.setAttribute('aria-pressed',String(on))});
+const cp=document.getElementById('cp'),txt=document.getElementById('txt');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt.innerText.trim());cp.textContent='已複製'}catch(e){cp.textContent='無法複製，請長按選取'}setTimeout(()=>{cp.textContent='複製這份文案'},2200)});
+const reel=document.getElementById('reel');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const go=d=>{const w=reel.firstElementChild.getBoundingClientRect().width+14;reel.scrollBy({left:d*w,behavior:calm.matches?'auto':'smooth'})};
+document.getElementById('pv').addEventListener('click',()=>go(-1));
+document.getElementById('nx').addEventListener('click',()=>go(1));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+}
+</script>
+</body>
+</html>
